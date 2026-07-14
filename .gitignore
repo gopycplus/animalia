@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+.venv/
+node_modules/
+dist/
+.pytest_cache/
+.alembic/
+*.db
+auth/node_modules/
+auth/.env
+STYLES.md
+AGENTS.md
