@@ -204,7 +204,3 @@ All transformations are:
 - **Length-preserving** — output word has the same number of characters as the input
 - **Case-preserving** — uppercase, title case, and lowercase are maintained
 - **Not reversible** — many English words map to the same animal word
-
-## License
-
-MIT
