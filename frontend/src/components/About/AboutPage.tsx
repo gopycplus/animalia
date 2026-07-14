@@ -71,8 +71,8 @@ export function AboutPage({ onNavigate }: Props) {
           margin: '0 auto',
         }}>
           <p style={{
-            fontSize: '22px',
-            fontWeight: 500,
+            fontSize: '24px',
+            fontWeight: 600,
             color: theme.text,
             lineHeight: 1.4,
             marginBottom: '48px',
@@ -104,8 +104,8 @@ export function AboutPage({ onNavigate }: Props) {
                     gap: '14px',
                     padding: '14px 18px',
                     borderRadius: '12px',
-                    border: `1px solid ${isLive ? theme.primary + '30' : theme.border}`,
-                    background: isLive ? `${theme.primary}08` : 'transparent',
+                    border: 'none',
+                    background: isLive ? `${theme.primary}08` : theme.surface,
                   }}>
                     <div style={{
                       width: '36px',
@@ -170,8 +170,6 @@ export function AboutPage({ onNavigate }: Props) {
 
           <div style={{
             marginTop: '48px',
-            paddingTop: '24px',
-            borderTop: `1px solid ${theme.border}`,
           }}>
             <p style={{
               margin: 0,
@@ -199,14 +197,14 @@ function Section({
 }) {
   return (
     <div style={{ marginBottom: '36px' }}>
-      <h2 style={{
-        margin: 0,
-        marginBottom: '12px',
-        fontSize: '14px',
-        fontWeight: 600,
-        color: theme.text,
-        letterSpacing: '0.3px',
-      }}>
+        <h2 style={{
+          margin: 0,
+          marginBottom: '12px',
+          fontSize: '13px',
+          fontWeight: 600,
+          color: theme.text,
+          letterSpacing: '0.3px',
+        }}>
         {title}
       </h2>
       {children}
@@ -217,7 +215,7 @@ function Section({
 function bodyStyle(theme: ReturnType<typeof getTheme>): React.CSSProperties {
   return {
     margin: 0,
-    fontSize: '14px',
+    fontSize: '13px',
     lineHeight: 1.75,
     color: theme.textMuted,
   }

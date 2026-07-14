@@ -112,29 +112,31 @@ export function AccountSettings({ onNavigate }: Props) {
               )}
             </div>
             <div>
-              <div style={{ fontSize: '18px', fontWeight: 600, color: theme.text }}>
+              <div style={{ fontSize: '20px', fontWeight: 700, color: theme.text }}>
                 {user.name || 'Unnamed'}
               </div>
-              <div style={{ fontSize: '13px', color: theme.textMuted }}>
+              <div style={{ fontSize: '12px', color: theme.textMuted }}>
                 {user.email}
               </div>
             </div>
           </div>
 
           <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1px',
             borderRadius: '12px',
-            border: `1px solid ${theme.border}`,
             overflow: 'hidden',
+            background: theme.surface,
           }}>
             <div style={{
               padding: '16px',
-              borderBottom: `1px solid ${theme.border}`,
-              background: theme.surface,
+              background: theme.background,
             }}>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: theme.text, marginBottom: '4px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: theme.text, marginBottom: '4px' }}>
                 Email verification
               </div>
-              <div style={{ fontSize: '13px', color: theme.textMuted }}>
+              <div style={{ fontSize: '12px', color: theme.textMuted }}>
                 {user.emailVerified
                   ? 'Verified'
                   : 'Not verified'}
@@ -177,25 +179,24 @@ export function AccountSettings({ onNavigate }: Props) {
 
             <div style={{
               padding: '16px',
-              borderBottom: `1px solid ${theme.border}`,
-              background: theme.surface,
+              background: theme.background,
             }}>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: theme.text, marginBottom: '4px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: theme.text, marginBottom: '4px' }}>
                 Connected accounts
               </div>
-              <div style={{ fontSize: '13px', color: theme.textMuted }}>
+              <div style={{ fontSize: '12px', color: theme.textMuted }}>
                 Managed through your OAuth providers
               </div>
             </div>
 
             <div style={{
               padding: '16px',
-              background: theme.surface,
+              background: theme.background,
             }}>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: theme.text, marginBottom: '4px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: theme.text, marginBottom: '4px' }}>
                 Cloud sync
               </div>
-              <div style={{ fontSize: '13px', color: theme.textMuted }}>
+              <div style={{ fontSize: '12px', color: theme.textMuted }}>
                 Coming soon — your conversations will sync across devices
               </div>
             </div>
@@ -235,8 +236,8 @@ export function AccountSettings({ onNavigate }: Props) {
                   style={{
                     padding: '6px 14px',
                     borderRadius: '6px',
-                    border: `1px solid ${theme.border}`,
-                    background: 'transparent',
+                    border: 'none',
+                    background: theme.surface,
                     color: theme.textMuted,
                     fontSize: '12px',
                     cursor: 'pointer',

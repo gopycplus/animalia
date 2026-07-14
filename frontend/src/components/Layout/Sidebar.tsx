@@ -27,7 +27,7 @@ function NavItem({ icon, label, active, onClick }: NavItemProps) {
         padding: '10px 12px',
         border: 'none',
         borderRadius: '8px',
-        background: active ? theme.sidebarHover : 'transparent',
+        background: active ? `${theme.primary}08` : 'transparent',
         color: active ? theme.text : theme.textMuted,
         fontSize: '14px',
         cursor: 'pointer',
@@ -36,7 +36,7 @@ function NavItem({ icon, label, active, onClick }: NavItemProps) {
       onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover }}
       onMouseLeave={(e) => { e.currentTarget.style.background = active ? theme.sidebarHover : 'transparent' }}
     >
-      <Icon icon={icon} width="18" height="18" style={{ flexShrink: 0 }} />
+      <Icon icon={icon} width="18" height="18" style={{ flexShrink: 0, color: active ? theme.primary : undefined }} />
       <span>{label}</span>
     </button>
   )
@@ -116,7 +116,7 @@ function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete
         padding: '8px 12px',
         borderRadius: '8px',
         cursor: 'pointer',
-        background: isActive ? theme.sidebarHover : 'transparent',
+        background: isActive ? `${theme.primary}08` : 'transparent',
         transition: 'all 0.15s ease',
         position: 'relative',
         marginBottom: '2px',
@@ -134,7 +134,7 @@ function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete
         icon={iconKey}
         width="14"
         height="14"
-        style={{ color: theme.textMuted, flexShrink: 0 }}
+        style={{ color: isActive ? theme.primary : theme.textMuted, flexShrink: 0 }}
       />
 
       {editing ? (
@@ -153,7 +153,7 @@ function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete
             border: `1px solid ${theme.primary}`,
             borderRadius: '4px',
             padding: '2px 6px',
-            fontSize: '13px',
+            fontSize: '12px',
             background: theme.sidebar,
             color: theme.text,
             outline: 'none',
@@ -161,18 +161,18 @@ function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete
           }}
         />
       ) : (
-        <span
-          style={{
-            flex: 1,
-            fontSize: '13px',
-            color: isActive ? theme.text : theme.textMuted,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {conversation.title || 'New Chat'}
-        </span>
+          <span
+            style={{
+              flex: 1,
+              fontSize: '12px',
+              color: isActive ? theme.text : theme.textMuted,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {conversation.title || 'New Chat'}
+          </span>
       )}
 
       {!editing && (
@@ -289,6 +289,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
         display: 'flex',
         alignItems: 'center',
         gap: '10px',
+        borderBottom: `1px solid ${theme.border}`,
       }}>
         <Icon
           icon={selected?.slug === 'cat' ? 'solar:cat-bold' : selected?.slug === 'dog' ? 'boxicons:dog-filled' : selected?.slug === 'owl' ? 'material-symbols:owl' : 'solar:cat-bold'}
@@ -306,7 +307,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
         </span>
       </div>
 
-      <div style={{ padding: '0 12px', marginBottom: '8px' }}>
+      <div style={{ padding: '0 12px', marginTop: '8px', marginBottom: '8px' }}>
         <button
           onClick={() => { newChat(selected?.slug ?? 'cat'); onNavigate('chat') }}
           style={{
@@ -315,18 +316,18 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
             gap: '8px',
             width: '100%',
             padding: '10px 12px',
-            border: `1px solid ${theme.border}`,
+            border: 'none',
             borderRadius: '8px',
-            background: 'transparent',
+            background: theme.surface,
             color: theme.text,
             fontSize: '14px',
             cursor: 'pointer',
             transition: 'all 0.15s ease',
           }}
           onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = theme.surface }}
         >
-          <Icon icon="mdi:plus" width="20" height="20" style={{ flexShrink: 0 }} />
+          <Icon icon="mdi:plus" width="20" height="20" style={{ flexShrink: 0, color: theme.primary }} />
           <span>New Chat</span>
         </button>
       </div>
@@ -336,7 +337,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
         display: 'flex',
         flexDirection: 'column',
         gap: '2px',
-        marginBottom: '12px',
+        marginBottom: '8px',
       }}>
         <NavItem icon="mdi:information-outline" label="About Us" active={currentView === 'about'} onClick={() => onNavigate('about')} />
       </div>
@@ -344,7 +345,8 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
       <div style={{
         flex: 1,
         overflowY: 'auto',
-        padding: '0 8px',
+        padding: '8px 8px 0',
+        borderTop: `1px solid ${theme.border}`,
       }}>
         {groupOrder.map((group) => {
           const items = grouped[group]
@@ -353,8 +355,8 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
             <div key={group} style={{ marginBottom: '8px' }}>
               <div style={{
                 padding: '4px 12px 6px',
-                fontSize: '11px',
-                fontWeight: 600,
+                fontSize: '10px',
+                fontWeight: 700,
                 color: theme.textMuted,
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px',
@@ -377,7 +379,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
       </div>
 
       <div style={{
-        padding: '12px',
+        padding: '16px 12px 12px',
         borderTop: `1px solid ${theme.border}`,
       }}>
         {isAuthenticated && user ? (
@@ -418,10 +420,10 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
               )}
             </div>
             <div style={{ textAlign: 'left', minWidth: 0 }}>
-              <div style={{ color: theme.text, fontSize: '14px', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ color: theme.text, fontSize: '13px', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {user.name || 'User'}
               </div>
-              <div style={{ fontSize: '11px', color: theme.textMuted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: '10px', color: theme.textMuted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {user.email}
               </div>
             </div>
@@ -448,8 +450,8 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
           >
             <Icon icon="mdi:account-circle" width="32" height="32" style={{ color: theme.primary, flexShrink: 0 }} />
             <div style={{ textAlign: 'left' }}>
-              <div style={{ color: theme.text, fontSize: '14px', fontWeight: 500 }}>Sign in</div>
-              <div style={{ fontSize: '11px', color: theme.textMuted }}>Account</div>
+              <div style={{ color: theme.text, fontSize: '13px', fontWeight: 500 }}>Sign in</div>
+              <div style={{ fontSize: '10px', color: theme.textMuted }}>Account</div>
             </div>
           </button>
         )}

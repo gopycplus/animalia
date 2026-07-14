@@ -16,6 +16,7 @@ export function LoginPage({ onNavigate }: Props) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [focusedField, setFocusedField] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -84,18 +85,22 @@ export function LoginPage({ onNavigate }: Props) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onFocus={() => setFocusedField('email')}
+              onBlur={() => setFocusedField(null)}
               placeholder="you@example.com"
               required
               style={{
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: `1px solid ${theme.border}`,
+                border: 'none',
                 background: theme.surface,
                 color: theme.text,
                 fontSize: '14px',
                 outline: 'none',
                 boxSizing: 'border-box',
+                boxShadow: focusedField === 'email' ? `0 0 0 2px ${theme.primary}40` : 'none',
+                transition: 'box-shadow 0.15s ease',
               }}
             />
           </div>
@@ -108,18 +113,22 @@ export function LoginPage({ onNavigate }: Props) {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onFocus={() => setFocusedField('password')}
+              onBlur={() => setFocusedField(null)}
               placeholder="••••••••"
               required
               style={{
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: `1px solid ${theme.border}`,
+                border: 'none',
                 background: theme.surface,
                 color: theme.text,
                 fontSize: '14px',
                 outline: 'none',
                 boxSizing: 'border-box',
+                boxShadow: focusedField === 'password' ? `0 0 0 2px ${theme.primary}40` : 'none',
+                transition: 'box-shadow 0.15s ease',
               }}
             />
           </div>
@@ -139,6 +148,8 @@ export function LoginPage({ onNavigate }: Props) {
               cursor: loading ? 'not-allowed' : 'pointer',
               transition: 'all 0.15s ease',
             }}
+            onMouseEnter={(e) => { if (!loading) e.currentTarget.style.filter = 'brightness(1.1)' }}
+            onMouseLeave={(e) => { e.currentTarget.style.filter = 'none' }}
           >
             {loading ? 'Signing in...' : 'Sign in'}
           </button>

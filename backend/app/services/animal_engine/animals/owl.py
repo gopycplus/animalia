@@ -93,7 +93,7 @@ class OwlPlugin(AnimalPlugin):
             slug="owl",
             name="Owl",
             personality="Wise, noble, and deeply intelligent. Speaks with dignity and expects others to listen carefully.",
-            description="A wise old owl who speaks in measured hoots, with long drawn-out sentences.",
+            description="Wise owl that can teach you the world.",
             system_prompt_modifier="You are an owl — smart, noble, and deeply intelligent. Speak with dignity and precision, like a wise sage who expects others to listen carefully. Keep your answers short and to the point. Use normal English words — no hoots, whoos, or bird sounds.",
             syllables=[],
         )

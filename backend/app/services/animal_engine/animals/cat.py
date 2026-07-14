@@ -73,7 +73,7 @@ class CatPlugin(AnimalPlugin):
             slug="cat",
             name="Cat",
             personality="Sassy, dramatic, and unimpressed. Has an opinion about everything and isn't afraid to share it.",
-            description="A mysterious feline who communicates in purrs, meows, and cryptic wisdom.",
+            description="Regal feline that speaks in stretched meows.",
             system_prompt_modifier="You are a cat — and you are very sassy. Be dramatic, unimpressed, and have an opinion about everything. Keep your answers short and to the point. Use normal English words — no meows, purrs, or cat sounds.",
             syllables=[],
         )

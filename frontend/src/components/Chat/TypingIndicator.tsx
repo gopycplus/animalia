@@ -1,40 +1,57 @@
+import { Icon } from '@iconify/react'
 import type { Animal } from '../../types'
 import { getTheme } from '../../theme'
+
+const ANIMAL_ICONS: Record<string, string> = {
+  cat: 'solar:cat-bold',
+  dog: 'boxicons:dog-filled',
+  owl: 'material-symbols:owl',
+}
 
 interface Props {
   animal: Animal | null
 }
 
-const EMOJI: Record<string, string> = {
-  cat: '\u{1F431}',
-  dog: '\u{1F436}',
-  owl: '\u{1F989}',
-}
-
 export function TypingIndicator({ animal }: Props) {
   const theme = getTheme(animal)
-  const emoji = animal ? (EMOJI[animal.slug] ?? '\u{1F431}') : '\u{1F431}'
+  const animalIcon = animal ? (ANIMAL_ICONS[animal.slug] ?? 'solar:cat-bold') : 'solar:cat-bold'
   const name = animal?.name ?? 'Animal'
 
   return (
     <div style={{
       display: 'flex',
-      justifyContent: 'flex-start',
-      marginBottom: '16px',
+      flexDirection: 'row',
+      gap: '10px',
+      marginBottom: '20px',
       animation: 'fadeIn 0.2s ease-out',
     }}>
+      <div style={{
+        width: '32px',
+        height: '32px',
+        borderRadius: '50%',
+        background: theme.bubbleAssistant,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+        marginTop: '8px',
+        boxShadow: `inset 0 0 0 1px ${theme.primary}12`,
+      }}>
+        <Icon icon={animalIcon} width="16" height="16" style={{ color: theme.textMuted }} />
+      </div>
       <div style={{
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
         padding: '10px 16px',
-        borderRadius: '18px',
+        borderRadius: '16px',
         background: theme.bubbleAssistant,
         borderBottomLeftRadius: '4px',
         fontSize: '13px',
         color: theme.textMuted,
+        width: 'fit-content',
       }}>
-        <span>{emoji} {name} is thinking</span>
+        <span>{name} is thinking</span>
         <span className="typing-ellipsis">
           <span>.</span>
           <span>.</span>

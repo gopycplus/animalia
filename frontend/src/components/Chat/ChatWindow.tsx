@@ -62,7 +62,7 @@ export function ChatWindow() {
       display: 'flex',
       flexDirection: 'column',
       height: '100%',
-      background: theme.background,
+      background: `radial-gradient(ellipse 65% 40% at 50% 0%, ${theme.primary}06, transparent 70%), ${theme.background}`,
     }}>
       <div
         ref={scrollRef}
@@ -96,14 +96,14 @@ export function ChatWindow() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: `0 4px 24px ${theme.primary}33`,
+                boxShadow: `0 2px 12px ${theme.primary}22, 0 6px 32px ${theme.primary}18`,
               }}>
                 <Icon icon={animalIcon} width="34" height="34" style={{ color: '#fff' }} />
               </div>
               <h2 style={{
                 margin: 0,
-                fontSize: '24px',
-                fontWeight: 600,
+                fontSize: '26px',
+                fontWeight: 700,
                 color: theme.text,
                 textAlign: 'center',
               }}>
@@ -111,7 +111,7 @@ export function ChatWindow() {
               </h2>
               <p style={{
                 margin: 0,
-                fontSize: '14px',
+                fontSize: '13px',
                 color: theme.textMuted,
                 textAlign: 'center',
                 lineHeight: 1.6,
@@ -136,10 +136,10 @@ export function ChatWindow() {
                     style={{
                       padding: '8px 16px',
                       borderRadius: '20px',
-                      border: `1px solid ${theme.border}`,
+                      border: 'none',
                       background: theme.surface,
                       color: theme.textMuted,
-                      fontSize: '13px',
+                      fontSize: '12px',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       lineHeight: 1.4,
@@ -147,12 +147,10 @@ export function ChatWindow() {
                     onMouseEnter={(e) => {
                       e.currentTarget.style.background = theme.sidebarHover
                       e.currentTarget.style.color = theme.text
-                      e.currentTarget.style.borderColor = theme.primary + '40'
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.background = theme.surface
                       e.currentTarget.style.color = theme.textMuted
-                      e.currentTarget.style.borderColor = theme.border
                     }}
                   >
                     {text}
@@ -206,8 +204,8 @@ export function ChatWindow() {
                   gap: '4px',
                   padding: '6px 12px',
                   borderRadius: '8px',
-                  border: `1px solid ${theme.border}`,
-                  background: 'transparent',
+                  border: 'none',
+                  background: theme.surface,
                   color: theme.text,
                   fontSize: '12px',
                   cursor: 'pointer',
@@ -215,7 +213,7 @@ export function ChatWindow() {
                   whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = theme.surface }}
               >
                 <Icon icon="mdi:retry" width="14" height="14" />
                 Retry

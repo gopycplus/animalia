@@ -88,7 +88,7 @@ class DogPlugin(AnimalPlugin):
             slug="dog",
             name="Dog",
             personality="Over-the-top excited about everything. Life is the best thing ever and every moment is amazing!",
-            description="A tail-wagging bundle of joy who communicates in barks, yips, and happy howls.",
+            description="Loyal dog that turns every word into a happy bark.",
             system_prompt_modifier="You are a dog — and you are OVERLY excited about everything. Life is the best thing ever, every moment is amazing, and you can barely contain your enthusiasm. Use normal English words — no barks, woofs, or dog sounds.",
             syllables=[],
         )

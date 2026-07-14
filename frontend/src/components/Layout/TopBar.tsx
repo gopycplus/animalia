@@ -15,70 +15,80 @@ export function TopBar() {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '10px 24px',
+      padding: '16px 28px',
       borderBottom: `1px solid ${theme.border}`,
       background: theme.background,
-      minHeight: '48px',
+      minHeight: '68px',
     }}>
       <div style={{
         display: 'flex',
         alignItems: 'center',
         gap: '14px',
+        minWidth: 0,
       }}>
-        <Icon icon={animalIcon} width="20" height="20" style={{ color: theme.primary, flexShrink: 0 }} />
-        <select
-          value={selected?.slug ?? ''}
-          onChange={(e) => select(e.target.value)}
-          disabled={conversationId !== null}
-          style={{
-            padding: '5px 28px 5px 10px',
-            borderRadius: '8px',
-            border: `1px solid ${theme.border}`,
-            background: conversationId !== null ? theme.sidebar : theme.surface,
-            color: conversationId !== null ? theme.textMuted : theme.text,
-            fontSize: '14px',
-            fontWeight: 500,
-            outline: 'none',
-            cursor: conversationId !== null ? 'not-allowed' : 'pointer',
-            appearance: 'auto',
-            opacity: conversationId !== null ? 0.6 : 1,
-          }}
-        >
-          {animals.map((a) => (
-            <option key={a.slug} value={a.slug}>{a.name}</option>
-          ))}
-        </select>
-        {selected && (
-          <span style={{
-            fontSize: '13px',
-            color: theme.textMuted,
-            maxWidth: '260px',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}>
-            {selected.description}
-          </span>
-        )}
+        <Icon icon={animalIcon} width="24" height="24" style={{ color: theme.primary, flexShrink: 0 }} />
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '2px',
+          minWidth: 0,
+        }}>
+          <select
+            value={selected?.slug ?? ''}
+            onChange={(e) => select(e.target.value)}
+            disabled={conversationId !== null}
+            style={{
+              padding: '0',
+              border: 'none',
+              background: 'transparent',
+              color: conversationId !== null ? theme.textMuted : theme.text,
+              fontSize: '16px',
+              fontWeight: 600,
+              outline: 'none',
+              cursor: conversationId !== null ? 'not-allowed' : 'pointer',
+              opacity: conversationId !== null ? 0.5 : 1,
+              maxWidth: '200px',
+            }}
+          >
+            {animals.map((a) => (
+              <option key={a.slug} value={a.slug}>{a.name}</option>
+            ))}
+          </select>
+          {selected && (
+            <span style={{
+              fontSize: '12px',
+              color: theme.textMuted,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+              maxWidth: '280px',
+              lineHeight: 1.3,
+            }}>
+              {selected.description}
+            </span>
+          )}
+        </div>
       </div>
 
       <div style={{
         display: 'flex',
         alignItems: 'center',
-        gap: '10px',
+        gap: '8px',
+        flexShrink: 0,
       }}>
         <button
           onClick={toggleLanguageMode}
           style={{
-            padding: '5px 14px',
+            padding: '6px 12px',
             borderRadius: '8px',
-            border: `1px solid ${theme.border}`,
-            background: languageMode === 'transformed' ? theme.primary : 'transparent',
+            border: 'none',
+            background: languageMode === 'transformed' ? theme.primary : theme.surface,
             color: languageMode === 'transformed' ? theme.background : theme.textMuted,
             fontSize: '12px',
-            fontWeight: languageMode === 'transformed' ? 600 : 400,
+            fontWeight: languageMode === 'transformed' ? 600 : 500,
             cursor: 'pointer',
             transition: 'all 0.15s ease',
+            lineHeight: 1.4,
           }}
         >
           {languageMode === 'transformed'
@@ -89,14 +99,16 @@ export function TopBar() {
         <select
           value="en"
           style={{
-            padding: '5px 28px 5px 10px',
+            padding: '6px 10px',
             borderRadius: '8px',
-            border: `1px solid ${theme.border}`,
+            border: 'none',
             background: theme.surface,
-            color: theme.text,
+            color: theme.textMuted,
             fontSize: '12px',
+            fontWeight: 500,
             outline: 'none',
             cursor: 'pointer',
+            lineHeight: 1.4,
           }}
         >
           <option value="en">{'\u{1F310}'} EN</option>

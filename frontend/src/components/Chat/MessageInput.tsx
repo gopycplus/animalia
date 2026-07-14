@@ -11,6 +11,7 @@ interface Props {
 
 export function MessageInput({ onSend, disabled, suggestedValue }: Props) {
   const [value, setValue] = useState('')
+  const [focused, setFocused] = useState(false)
   const { selected } = useAnimalStore()
   const theme = getTheme(selected)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -61,36 +62,28 @@ export function MessageInput({ onSend, disabled, suggestedValue }: Props) {
       style={{
         display: 'flex',
         gap: '8px',
+        alignItems: 'flex-end',
         margin: '0 24px 24px',
-        padding: '12px 16px',
-        borderRadius: '16px',
-        border: `1px solid ${theme.border}`,
+        padding: '8px 14px',
+        borderRadius: '12px',
+        border: focused && !disabled ? `1px solid ${theme.primary}40` : `1px solid ${theme.border}`,
         background: theme.surface,
-        boxShadow: `0 2px 16px rgba(0,0,0,0.15)`,
-        transition: 'box-shadow 0.2s ease, border-color 0.2s ease',
-      }}
-      onMouseEnter={(e) => {
-        if (!disabled) {
-          e.currentTarget.style.borderColor = theme.primary + '40'
-          e.currentTarget.style.boxShadow = `0 2px 20px rgba(0,0,0,0.2)`
-        }
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = theme.border
-        e.currentTarget.style.boxShadow = `0 2px 16px rgba(0,0,0,0.15)`
+        transition: 'border-color 0.2s ease',
       }}
     >
       <textarea
         ref={textareaRef}
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         onKeyDown={handleKeyDown}
         disabled={disabled}
         placeholder="Type a message..."
         rows={1}
         style={{
           flex: 1,
-          padding: '8px 4px',
+          padding: '6px 2px',
           border: 'none',
           background: 'transparent',
           color: theme.text,
@@ -110,9 +103,9 @@ export function MessageInput({ onSend, disabled, suggestedValue }: Props) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          width: '36px',
-          height: '36px',
-          borderRadius: '10px',
+          width: '32px',
+          height: '32px',
+          borderRadius: '8px',
           border: 'none',
           background: canSend ? theme.primary : 'transparent',
           color: canSend ? theme.background : theme.textMuted,
@@ -130,9 +123,9 @@ export function MessageInput({ onSend, disabled, suggestedValue }: Props) {
         }}
       >
         {disabled ? (
-          <Icon icon="mdi:loading" width="18" height="18" className="spinning" />
+          <Icon icon="mdi:loading" width="16" height="16" className="spinning" />
         ) : (
-          <Icon icon="mdi:send" width="18" height="18" />
+          <Icon icon="mdi:send" width="16" height="16" />
         )}
       </button>
     </form>
