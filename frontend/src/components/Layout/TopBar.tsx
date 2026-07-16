@@ -4,9 +4,9 @@ import { useChatStore } from '../../store/chatStore'
 import { getTheme } from '../../theme'
 
 export function TopBar() {
-  const { animals, selected, select, languageMode, toggleLanguageMode } = useAnimalStore()
+  const { animals, selected, select, languageMode, toggleLanguageMode, mode, toggleMode } = useAnimalStore()
   const conversationId = useChatStore((s) => s.conversationId)
-  const theme = getTheme(selected)
+  const theme = getTheme(selected, mode)
 
   const animalIcon = selected?.slug === 'cat' ? 'solar:cat-bold' : selected?.slug === 'dog' ? 'boxicons:dog-filled' : selected?.slug === 'owl' ? 'material-symbols:owl' : 'solar:cat-bold'
 
@@ -77,6 +77,26 @@ export function TopBar() {
         flexShrink: 0,
       }}>
         <button
+          onClick={toggleMode}
+          title={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          style={{
+            width: '32px',
+            height: '32px',
+            borderRadius: '8px',
+            border: 'none',
+            background: theme.surface,
+            color: theme.textMuted,
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transition: 'background-color 150ms, color 150ms',
+          }}
+        >
+          <Icon icon={mode === 'dark' ? 'mdi:weather-sunny' : 'mdi:weather-night'} width="18" height="18" />
+        </button>
+
+        <button
           onClick={toggleLanguageMode}
           style={{
             padding: '6px 12px',
@@ -87,7 +107,7 @@ export function TopBar() {
             fontSize: '12px',
             fontWeight: languageMode === 'transformed' ? 600 : 500,
             cursor: 'pointer',
-            transition: 'all 0.15s ease',
+            transition: 'background-color 150ms, color 150ms',
             lineHeight: 1.4,
           }}
         >
@@ -97,7 +117,7 @@ export function TopBar() {
         </button>
 
         <select
-          value="en"
+          defaultValue="en"
           style={{
             padding: '6px 10px',
             borderRadius: '8px',
@@ -111,7 +131,7 @@ export function TopBar() {
             lineHeight: 1.4,
           }}
         >
-          <option value="en">{'\u{1F310}'} EN</option>
+          <option value="en">EN</option>
         </select>
       </div>
     </div>

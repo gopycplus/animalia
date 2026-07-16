@@ -39,9 +39,16 @@ services:
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   frontend:
-    build: ./frontend
+    build: 
+      context: ./frontend
+      target: development               # Stops the build at the Node/dev stage
     ports:
-      - "80:80"
+      - "5173:5173"                     # Exposes Vite dev server port
+    environment:
+      - CHOKIDAR_USEPOLLING=true         # Ensures hot-reloads register instantly
+    volumes:
+      - ./frontend:/app                  # Live-syncs your local files
+      - /app/node_modules                # Prevents local modules from overriding container modules
     depends_on:
       - backend
       - auth

@@ -7,16 +7,16 @@ interface Props {
 }
 
 export function ThemeProvider({ children }: Props) {
-  const { selected } = useAnimalStore()
-  const theme = getTheme(selected)
+  const { selected, mode } = useAnimalStore()
+  const theme = getTheme(selected, mode)
 
   return (
     <div style={{
-      width: '100vw',
+      width: '100%',
       height: '100vh',
       background: theme.background,
       color: theme.text,
-      fontFamily: theme.fontFamily ?? "'Inter', -apple-system, sans-serif",
+      fontFamily: theme.fontFamily,
     }}>
       {children}
     </div>

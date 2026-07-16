@@ -7,6 +7,7 @@ const KEYS = {
   lastActiveId: 'animalia:lastActiveId',
   selectedAnimal: 'animalia:selectedAnimal',
   languageMode: 'animalia:languageMode',
+  mode: 'animalia:mode',
 }
 
 function getItem<T>(key: string): T | null {
@@ -60,6 +61,10 @@ export const localStorageProvider: StorageProvider = {
   getLanguageMode: () => getItem<'transformed' | 'original'>(KEYS.languageMode),
 
   setLanguageMode: (mode) => setItem(KEYS.languageMode, mode),
+
+  getMode: () => getItem<'dark' | 'light'>(KEYS.mode),
+
+  setMode: (mode) => setItem(KEYS.mode, mode),
 
   clear: () => {
     try {

@@ -5,7 +5,7 @@ import { useAnimalStore } from '../../store/animalStore'
 import { MessageBubble } from './MessageBubble'
 import { MessageInput } from './MessageInput'
 import { TypingIndicator } from './TypingIndicator'
-import { getTheme } from '../../theme'
+import { getTheme, alpha } from '../../theme'
 import { useAutoScroll } from '../../hooks/useAutoScroll'
 
 const SUGGESTIONS: Record<string, string[]> = {
@@ -26,9 +26,9 @@ export function ChatWindow() {
     send,
     retry,
   } = useChatStore()
-  const { selected: animal, languageMode } = useAnimalStore()
+  const { selected: animal, languageMode, mode } = useAnimalStore()
   const scrollRef = useRef<HTMLDivElement>(null)
-  const theme = getTheme(animal)
+  const theme = getTheme(animal, mode)
   const [pendingSuggestion, setPendingSuggestion] = useState('')
 
   const { checkNearBottom } = useAutoScroll(
@@ -62,7 +62,7 @@ export function ChatWindow() {
       display: 'flex',
       flexDirection: 'column',
       height: '100%',
-      background: `radial-gradient(ellipse 65% 40% at 50% 0%, ${theme.primary}06, transparent 70%), ${theme.background}`,
+      background: `radial-gradient(ellipse 65% 40% at 50% 0%, ${alpha(theme.primary, mode === 'light' ? 0.02 : 0.05)}, transparent 70%), ${theme.background}`,
     }}>
       <div
         ref={scrollRef}
@@ -96,9 +96,9 @@ export function ChatWindow() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: `0 2px 12px ${theme.primary}22, 0 6px 32px ${theme.primary}18`,
+                boxShadow: `0 2px 12px ${alpha(theme.primary, 0.13)}, 0 6px 32px ${alpha(theme.primary, 0.09)}`,
               }}>
-                <Icon icon={animalIcon} width="34" height="34" style={{ color: '#fff' }} />
+                <Icon icon={animalIcon} width="34" height="34" style={{ color: theme.background }} />
               </div>
               <h2 style={{
                 margin: 0,
@@ -141,7 +141,7 @@ export function ChatWindow() {
                       color: theme.textMuted,
                       fontSize: '12px',
                       cursor: 'pointer',
-                      transition: 'all 0.15s ease',
+                      transition: 'background-color 150ms, color 150ms',
                       lineHeight: 1.4,
                     }}
                     onMouseEnter={(e) => {
@@ -186,8 +186,8 @@ export function ChatWindow() {
                 gap: '12px',
                 padding: '12px 18px',
                 borderRadius: '12px',
-                background: `${theme.error}15`,
-                border: `1px solid ${theme.error}40`,
+                background: alpha(theme.error, 0.08),
+                border: `1px solid ${alpha(theme.error, 0.25)}`,
                 marginBottom: '16px',
                 animation: 'fadeIn 0.2s ease-out',
               }}

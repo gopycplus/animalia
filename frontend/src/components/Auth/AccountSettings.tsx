@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Icon } from '@iconify/react'
 import { useAuthStore } from '../../store/authStore'
 import { useAnimalStore } from '../../store/animalStore'
-import { getTheme } from '../../theme'
+import { getTheme, alpha } from '../../theme'
 import * as authApi from '../../api/auth'
 
 interface Props {
@@ -11,11 +11,12 @@ interface Props {
 
 export function AccountSettings({ onNavigate }: Props) {
   const { user, signOut } = useAuthStore()
-  const { selected } = useAnimalStore()
-  const theme = getTheme(selected)
+  const { selected, mode } = useAnimalStore()
+  const theme = getTheme(selected, mode)
   const [confirmingSignOut, setConfirmingSignOut] = useState(false)
   const [verificationSent, setVerificationSent] = useState(false)
   const [verificationLoading, setVerificationLoading] = useState(false)
+  const [signOutHovered, setSignOutHovered] = useState(false)
 
   const handleSignOut = async () => {
     await signOut()
@@ -99,7 +100,7 @@ export function AccountSettings({ onNavigate }: Props) {
               width: '56px',
               height: '56px',
               borderRadius: '50%',
-              background: theme.primary + '20',
+              background: alpha(theme.primary, 0.125),
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -210,10 +211,10 @@ export function AccountSettings({ onNavigate }: Props) {
                 alignItems: 'center',
                 padding: '12px 16px',
                 borderRadius: '8px',
-                border: `1px solid #ef4444` + '30',
-                background: '#ef4444' + '08',
+                border: `1px solid ${alpha(theme.error, 0.18)}`,
+                background: alpha(theme.error, 0.05),
               }}>
-                <span style={{ fontSize: '13px', color: '#ef4444' }}>
+                <span style={{ fontSize: '13px', color: theme.error }}>
                   Sign out of this device?
                 </span>
                 <button
@@ -222,8 +223,8 @@ export function AccountSettings({ onNavigate }: Props) {
                     padding: '6px 14px',
                     borderRadius: '6px',
                     border: 'none',
-                    background: '#ef4444',
-                    color: '#fff',
+                    background: theme.error,
+                    color: theme.background,
                     fontSize: '12px',
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -249,19 +250,19 @@ export function AccountSettings({ onNavigate }: Props) {
             ) : (
               <button
                 onClick={() => setConfirmingSignOut(true)}
+                onMouseEnter={() => setSignOutHovered(true)}
+                onMouseLeave={() => setSignOutHovered(false)}
                 style={{
                   width: '100%',
                   padding: '12px',
                   borderRadius: '8px',
-                  border: `1px solid #ef4444` + '30',
-                  background: 'transparent',
-                  color: '#ef4444',
+                  border: `1px solid ${alpha(theme.error, 0.18)}`,
+                  background: signOutHovered ? alpha(theme.error, 0.08) : 'transparent',
+                  color: theme.error,
                   fontSize: '14px',
                   cursor: 'pointer',
-                  transition: 'all 0.15s ease',
+                  transition: 'background-color 150ms',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#ef4444' + '10' }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
               >
                 Sign out
               </button>

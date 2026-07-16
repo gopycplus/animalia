@@ -1,7 +1,8 @@
 import { useState, useCallback } from 'react'
 import { Icon } from '@iconify/react'
 import type { Message, Animal } from '../../types'
-import { getTheme } from '../../theme'
+import { useAnimalStore } from '../../store/animalStore'
+import { getTheme, alpha } from '../../theme'
 
 const ANIMAL_ICONS: Record<string, string> = {
   cat: 'solar:cat-bold',
@@ -15,7 +16,8 @@ interface Props {
 }
 
 export function MessageBubble({ message, animal }: Props) {
-  const theme = getTheme(animal)
+  const mode = useAnimalStore((s) => s.mode)
+  const theme = getTheme(animal, mode)
   const isUser = message.role === 'user'
   const isStreaming = message.id === 'streaming'
   const [hovered, setHovered] = useState(false)
@@ -23,7 +25,7 @@ export function MessageBubble({ message, animal }: Props) {
 
   const animalIcon = animal ? (ANIMAL_ICONS[animal.slug] ?? 'solar:cat-bold') : 'solar:cat-bold'
   const avatarIcon = isUser ? 'mdi:account' : animalIcon
-  const avatarBg = isUser ? `${theme.primary}20` : theme.bubbleAssistant
+  const avatarBg = isUser ? alpha(theme.primary, 0.125) : theme.bubbleAssistant
   const avatarColor = isUser ? theme.primary : theme.textMuted
 
   const timeStr = (() => {
@@ -67,7 +69,7 @@ export function MessageBubble({ message, animal }: Props) {
           justifyContent: 'center',
           flexShrink: 0,
           marginTop: '8px',
-          boxShadow: `inset 0 0 0 1px ${theme.primary}12`,
+          boxShadow: `inset 0 0 0 1px ${alpha(theme.primary, 0.07)}`,
         }}>
           <Icon icon={avatarIcon} width="16" height="16" style={{ color: avatarColor }} />
         </div>
@@ -82,8 +84,8 @@ export function MessageBubble({ message, animal }: Props) {
         <div style={{
           padding: '10px 16px',
           borderRadius: '16px',
-          background: isUser ? theme.bubbleUser : theme.bubbleAssistant,
-          color: theme.text,
+          background: isUser ? theme.primary : theme.bubbleAssistant,
+          color: isUser ? theme.background : theme.text,
           fontSize: '15px',
           lineHeight: 1.5,
           overflowWrap: 'break-word',
@@ -104,9 +106,9 @@ export function MessageBubble({ message, animal }: Props) {
           alignItems: 'center',
           gap: '1px',
           marginTop: '4px',
-          opacity: showMetadata ? 1 : 0,
-          transition: 'opacity 0.15s ease',
-          pointerEvents: showMetadata ? 'auto' : 'none',
+          opacity: showMetadata ? 1 : 0.4,
+          transition: 'opacity 150ms',
+          pointerEvents: showMetadata ? 'auto' : 'auto',
         }}>
           <span style={{
             fontSize: '11px',
@@ -168,11 +170,11 @@ function ActionButton({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        transition: 'all 0.15s ease',
+        transition: 'color 150ms, background-color 150ms',
       }}
       onMouseEnter={(e) => {
         if (!active) {
-          e.currentTarget.style.background = `${theme.primary}10`
+          e.currentTarget.style.background = alpha(theme.primary, 0.06)
           e.currentTarget.style.color = theme.text
         }
       }}

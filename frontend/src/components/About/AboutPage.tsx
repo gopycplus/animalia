@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react'
 import { useAnimalStore } from '../../store/animalStore'
-import { getTheme } from '../../theme'
+import { getTheme, alpha } from '../../theme'
 import {
   TAGLINE,
   WHY_THIS_EXISTS,
@@ -17,8 +17,8 @@ interface Props {
 }
 
 export function AboutPage({ onNavigate }: Props) {
-  const { selected } = useAnimalStore()
-  const theme = getTheme(selected)
+  const { selected, mode } = useAnimalStore()
+  const theme = getTheme(selected, mode)
 
   return (
     <div style={{
@@ -48,7 +48,7 @@ export function AboutPage({ onNavigate }: Props) {
             cursor: 'pointer',
             padding: '4px 8px',
             borderRadius: '6px',
-            transition: 'all 0.15s ease',
+            transition: 'background-color 150ms, color 150ms',
           }}
           onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover; e.currentTarget.style.color = theme.text }}
           onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = theme.textMuted }}
@@ -80,15 +80,15 @@ export function AboutPage({ onNavigate }: Props) {
             {TAGLINE}
           </p>
 
-          <Section title={WHY_THIS_EXISTS.title} theme={theme}>
+          <Section title={WHY_THIS_EXISTS.title} theme={theme} marginBottom="32px">
             <p style={bodyStyle(theme)}>{WHY_THIS_EXISTS.body}</p>
           </Section>
 
-          <Section title={HOW_IT_WORKS.title} theme={theme}>
+          <Section title={HOW_IT_WORKS.title} theme={theme} marginBottom="36px">
             <p style={bodyStyle(theme)}>{HOW_IT_WORKS.body}</p>
           </Section>
 
-          <Section title={ANIMAL_PERSONALITIES.title} theme={theme}>
+          <Section title={ANIMAL_PERSONALITIES.title} theme={theme} marginBottom="40px">
             <p style={{ ...bodyStyle(theme), marginBottom: '20px' }}>{ANIMAL_PERSONALITIES.description}</p>
             <div style={{
               display: 'flex',
@@ -105,13 +105,13 @@ export function AboutPage({ onNavigate }: Props) {
                     padding: '14px 18px',
                     borderRadius: '12px',
                     border: 'none',
-                    background: isLive ? `${theme.primary}08` : theme.surface,
+                    background: isLive ? alpha(theme.primary, 0.03) : theme.surface,
                   }}>
                     <div style={{
                       width: '36px',
                       height: '36px',
                       borderRadius: '10px',
-                      background: isLive ? `${theme.primary}20` : theme.surface,
+                      background: isLive ? alpha(theme.primary, 0.125) : theme.surface,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -143,7 +143,7 @@ export function AboutPage({ onNavigate }: Props) {
                           fontWeight: 500,
                           padding: '2px 8px',
                           borderRadius: '10px',
-                          background: isLive ? `${theme.primary}20` : theme.surface,
+                            background: isLive ? alpha(theme.primary, 0.125) : theme.surface,
                           color: isLive ? theme.primary : theme.textMuted,
                         }}>
                           {isLive ? 'Live' : 'Coming Soon'}
@@ -164,7 +164,7 @@ export function AboutPage({ onNavigate }: Props) {
             </div>
           </Section>
 
-          <Section title={CURRENT_STATUS.title} theme={theme}>
+          <Section title={CURRENT_STATUS.title} theme={theme} marginBottom="0">
             <p style={bodyStyle(theme)}>{CURRENT_STATUS.body}</p>
           </Section>
 
@@ -190,13 +190,15 @@ function Section({
   title,
   children,
   theme,
+  marginBottom,
 }: {
   title: string
   children: React.ReactNode
   theme: ReturnType<typeof getTheme>
+  marginBottom?: string
 }) {
   return (
-    <div style={{ marginBottom: '36px' }}>
+    <div style={{ marginBottom: marginBottom ?? '36px' }}>
         <h2 style={{
           margin: 0,
           marginBottom: '12px',

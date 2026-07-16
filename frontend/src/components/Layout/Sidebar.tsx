@@ -3,7 +3,7 @@ import { Icon } from '@iconify/react'
 import { useAnimalStore } from '../../store/animalStore'
 import { useChatStore } from '../../store/chatStore'
 import { useAuthStore } from '../../store/authStore'
-import { getTheme } from '../../theme'
+import { getTheme, alpha } from '../../theme'
 
 interface NavItemProps {
   icon: string
@@ -13,8 +13,8 @@ interface NavItemProps {
 }
 
 function NavItem({ icon, label, active, onClick }: NavItemProps) {
-  const { selected } = useAnimalStore()
-  const theme = getTheme(selected)
+  const { selected, mode } = useAnimalStore()
+  const theme = getTheme(selected, mode)
 
   return (
     <button
@@ -27,11 +27,11 @@ function NavItem({ icon, label, active, onClick }: NavItemProps) {
         padding: '10px 12px',
         border: 'none',
         borderRadius: '8px',
-        background: active ? `${theme.primary}08` : 'transparent',
+        background: active ? alpha(theme.primary, 0.03) : 'transparent',
         color: active ? theme.text : theme.textMuted,
         fontSize: '14px',
         cursor: 'pointer',
-        transition: 'all 0.15s ease',
+        transition: 'background-color 150ms, color 150ms',
       }}
       onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover }}
       onMouseLeave={(e) => { e.currentTarget.style.background = active ? theme.sidebarHover : 'transparent' }}
@@ -73,11 +73,12 @@ interface ConversationItemProps {
 }
 
 function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete }: ConversationItemProps) {
-  const { selected } = useAnimalStore()
-  const theme = getTheme(selected)
+  const { selected, mode } = useAnimalStore()
+  const theme = getTheme(selected, mode)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(conversation.title ?? '')
   const [showConfirm, setShowConfirm] = useState(false)
+  const [hovered, setHovered] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -106,6 +107,12 @@ function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete
       ? 'boxicons:dog-filled'
       : 'material-symbols:owl'
 
+  const bgColor = isActive
+    ? alpha(theme.primary, 0.12)
+    : hovered
+      ? theme.sidebarHover
+      : 'transparent'
+
   return (
     <div
       className="sidebar-conversation-item"
@@ -116,18 +123,14 @@ function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete
         padding: '8px 12px',
         borderRadius: '8px',
         cursor: 'pointer',
-        background: isActive ? `${theme.primary}08` : 'transparent',
-        transition: 'all 0.15s ease',
+        background: bgColor,
+        transition: 'background-color 150ms',
         position: 'relative',
         marginBottom: '2px',
         minHeight: '36px',
       }}
-      onMouseEnter={(e) => {
-        if (!isActive) e.currentTarget.style.background = theme.sidebarHover
-      }}
-      onMouseLeave={(e) => {
-        if (!isActive) e.currentTarget.style.background = 'transparent'
-      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       onClick={() => { if (!editing) onSelect(conversation.id) }}
     >
       <Icon
@@ -193,7 +196,7 @@ function ConversationItem({ conversation, isActive, onSelect, onRename, onDelete
                 onClick={(e) => { e.stopPropagation(); handleDelete() }}
                 style={{
                   border: 'none', background: 'transparent', cursor: 'pointer',
-                  color: '#ef4444', fontSize: '11px', padding: '2px 4px',
+                  color: theme.error, fontSize: '11px', padding: '2px 4px',
                 }}
               >
                 Confirm
@@ -246,7 +249,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ currentView, onNavigate }: SidebarProps) {
-  const { selected, select } = useAnimalStore()
+  const { selected, select, mode } = useAnimalStore()
   const { user, isAuthenticated } = useAuthStore()
   const {
     conversations,
@@ -256,7 +259,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
     renameConversation,
     deleteConversation,
   } = useChatStore()
-  const theme = getTheme(selected)
+  const theme = getTheme(selected, mode)
 
   const handleSwitch = (id: string) => {
     onNavigate('chat')
@@ -322,7 +325,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
             color: theme.text,
             fontSize: '14px',
             cursor: 'pointer',
-            transition: 'all 0.15s ease',
+            transition: 'background-color 150ms',
           }}
           onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover }}
           onMouseLeave={(e) => { e.currentTarget.style.background = theme.surface }}
@@ -397,7 +400,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
               color: theme.textMuted,
               fontSize: '14px',
               cursor: 'pointer',
-              transition: 'all 0.15s ease',
+              transition: 'background-color 150ms',
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover }}
             onMouseLeave={(e) => { if (currentView !== 'account') e.currentTarget.style.background = 'transparent' }}
@@ -406,7 +409,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
               width: '32px',
               height: '32px',
               borderRadius: '50%',
-              background: theme.primary + '20',
+              background: alpha(theme.primary, 0.125),
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -443,7 +446,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
               color: theme.textMuted,
               fontSize: '14px',
               cursor: 'pointer',
-              transition: 'all 0.15s ease',
+              transition: 'background-color 150ms',
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = theme.sidebarHover }}
             onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}

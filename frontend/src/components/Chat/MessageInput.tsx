@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, type FormEvent, type KeyboardEvent } from 'react'
 import { Icon } from '@iconify/react'
 import { useAnimalStore } from '../../store/animalStore'
-import { getTheme } from '../../theme'
+import { getTheme, alpha } from '../../theme'
 
 interface Props {
   onSend: (content: string) => void
@@ -12,8 +12,9 @@ interface Props {
 export function MessageInput({ onSend, disabled, suggestedValue }: Props) {
   const [value, setValue] = useState('')
   const [focused, setFocused] = useState(false)
-  const { selected } = useAnimalStore()
-  const theme = getTheme(selected)
+  const { selected, mode } = useAnimalStore()
+  const theme = getTheme(selected, mode)
+  const placeholderColor = theme.textMuted
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const prevSuggestedRef = useRef('')
 
@@ -57,30 +58,33 @@ export function MessageInput({ onSend, disabled, suggestedValue }: Props) {
   const canSend = value.trim().length > 0 && !disabled
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{
-        display: 'flex',
-        gap: '8px',
-        alignItems: 'flex-end',
-        margin: '0 24px 24px',
-        padding: '8px 14px',
-        borderRadius: '12px',
-        border: focused && !disabled ? `1px solid ${theme.primary}40` : `1px solid ${theme.border}`,
-        background: theme.surface,
-        transition: 'border-color 0.2s ease',
-      }}
-    >
-      <textarea
-        ref={textareaRef}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        onKeyDown={handleKeyDown}
-        disabled={disabled}
-        placeholder="Type a message..."
-        rows={1}
+    <>
+      <style>{`.msg-input::placeholder { color: ${placeholderColor}; opacity: 1; }`}</style>
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          display: 'flex',
+          gap: '8px',
+          alignItems: 'flex-end',
+          margin: '0 24px 24px',
+          padding: '8px 14px',
+          borderRadius: '12px',
+          border: focused && !disabled ? `1px solid ${alpha(theme.primary, 0.25)}` : `1px solid ${theme.border}`,
+          background: theme.surface,
+          transition: 'border-color 150ms',
+        }}
+      >
+        <textarea
+          ref={textareaRef}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          onKeyDown={handleKeyDown}
+          disabled={disabled}
+          placeholder="Type a message..."
+          className="msg-input"
+          rows={1}
         style={{
           flex: 1,
           padding: '6px 2px',
@@ -111,23 +115,24 @@ export function MessageInput({ onSend, disabled, suggestedValue }: Props) {
           color: canSend ? theme.background : theme.textMuted,
           cursor: canSend ? 'pointer' : 'not-allowed',
           opacity: canSend ? 1 : 0.3,
-          transition: 'all 0.2s ease',
+          transition: 'background-color 150ms, color 150ms, opacity 150ms',
           alignSelf: 'flex-end',
           flexShrink: 0,
         }}
         onMouseEnter={(e) => {
-          if (canSend) e.currentTarget.style.filter = 'brightness(1.1)'
+          if (canSend) e.currentTarget.style.background = alpha(theme.primary, 0.88)
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.filter = 'none'
+          if (canSend) e.currentTarget.style.background = theme.primary
         }}
       >
         {disabled ? (
           <Icon icon="mdi:loading" width="16" height="16" className="spinning" />
         ) : (
-          <Icon icon="mdi:send" width="16" height="16" />
+          <Icon icon="mdi:arrow-up" width="16" height="16" />
         )}
       </button>
     </form>
+    </>
   )
 }

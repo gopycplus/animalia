@@ -13,3 +13,5 @@ auth/node_modules/
 auth/.env
 STYLES.md
 AGENTS.md
+langs/
+.agents/

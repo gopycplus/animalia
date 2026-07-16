@@ -54,11 +54,14 @@ export async function signIn(email: string, password: string): Promise<AuthSessi
 }
 
 export async function signOut(): Promise<void> {
-  await fetch(`${AUTH_BASE}/sign-out`, {
+  const res = await fetch(`${AUTH_BASE}/sign-out`, {
     method: 'POST',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
   })
+  if (!res.ok) {
+    console.warn('Sign-out request failed, clearing client state anyway')
+  }
 }
 
 export async function getSession(): Promise<AuthSession | null> {

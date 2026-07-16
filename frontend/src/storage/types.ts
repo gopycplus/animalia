@@ -12,5 +12,7 @@ export interface StorageProvider {
   setSelectedAnimal(slug: string): void
   getLanguageMode(): 'transformed' | 'original' | null
   setLanguageMode(mode: 'transformed' | 'original'): void
+  getMode(): 'dark' | 'light' | null
+  setMode(mode: 'dark' | 'light'): void
   clear(): void
 }

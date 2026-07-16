@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react'
 import type { Animal } from '../../types'
-import { getTheme } from '../../theme'
+import { useAnimalStore } from '../../store/animalStore'
+import { getTheme, alpha } from '../../theme'
 
 const ANIMAL_ICONS: Record<string, string> = {
   cat: 'solar:cat-bold',
@@ -13,7 +14,8 @@ interface Props {
 }
 
 export function TypingIndicator({ animal }: Props) {
-  const theme = getTheme(animal)
+  const mode = useAnimalStore((s) => s.mode)
+  const theme = getTheme(animal, mode)
   const animalIcon = animal ? (ANIMAL_ICONS[animal.slug] ?? 'solar:cat-bold') : 'solar:cat-bold'
   const name = animal?.name ?? 'Animal'
 
@@ -35,7 +37,7 @@ export function TypingIndicator({ animal }: Props) {
         justifyContent: 'center',
         flexShrink: 0,
         marginTop: '8px',
-        boxShadow: `inset 0 0 0 1px ${theme.primary}12`,
+        boxShadow: `inset 0 0 0 1px ${alpha(theme.primary, 0.07)}`,
       }}>
         <Icon icon={animalIcon} width="16" height="16" style={{ color: theme.textMuted }} />
       </div>
