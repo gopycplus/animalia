@@ -1,52 +1,36 @@
+<div align="center">
+
 # Animalia
 
-> What if ChatGPT spoke Animal Crossing?
+> Chat with AI-powered animals that speak their own constructed languages.
 
-Chat with AI-powered animals that answer in their own constructed languages. Choose between a sassy cat, an over-enthusiastic dog, or a wise owl — each with its own personality, color theme, and language transformation.
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Python](https://img.shields.io/badge/Python-3776ab?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![React](https://img.shields.io/badge/React-20232a?style=flat-square&logo=react&logoColor=61dafb)](https://react.dev)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Docker](https://img.shields.io/badge/Docker-2496ed?style=flat-square&logo=docker&logoColor=white)](https://docker.com)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
----
+[Features](#features) • [Architecture](#architecture) • [Quick start](#quick-start) • [Usage](#usage) • [Project structure](#project-structure) • [Development](#development)
 
-<!-- ## Demo -->
+</div>
 
-<!-- *(Record a 30–45 second GIF showing: type a message → cat replies in meows → toggle to English → switch to Dog → theme changes → streaming response)* -->
+Choose a cat, dog, or owl — each with its own personality, color theme, and deterministic constructed language. Toggle between "Animal Tongue" and plain English to see how your message was transformed.
 
 ## Features
 
-| | |
-|---|---|
-| 🦉 **Three animals** | Cat (Meow-Stretch), Dog (Woof-Stretch), Owl (Hoot-Stretch) |
-| 🌍 **Two modes** | "Animal Tongue" or plain English — toggle per conversation |
-| ⚡ **Streaming** | Token-by-token SSE responses |
-| 🎨 **Per-animal themes** | Dark palettes — Mist (cat), Husky (dog), Silver (owl) |
-| 🔒 **Authentication** | Email/password + Google OAuth, session management |
-| 💬 **Conversation history** | Create, rename, delete. Grouped by Today / Yesterday / Last 7 Days |
-| 📦 **Offline-ready** | Conversations cached in localStorage |
-| 🔁 **Retry** | Failed messages get a retry button |
-
-<!-- ## Screenshots -->
-
-<!-- | | | -->
-<!-- |---|---| -->
-<!-- | Login | (Add screenshot) | -->
-<!-- | Empty chat | (Add screenshot) | -->
-<!-- | Cat conversation | (Add screenshot) | -->
-<!-- | Dog conversation | (Add screenshot) | -->
-<!-- | Owl conversation | (Add screenshot) | -->
-<!-- | Sidebar | (Add screenshot) | -->
-<!-- | Mobile | (Add screenshot if responsive) | -->
-
-## How It Works
-
-Every animal speaks a **deterministic constructed language** (conlang), not random gibberish. When you type a message:
-
-1. Your message goes to the AI (Mistral Medium)
-2. The AI responds in English
-3. The response runs through the animal's language engine
-4. You see the transformed result — "Hello there" becomes "Myaow myaow"
-
-The transformation is **length-preserving** and **case-preserving**, so short words stay short and uppercase stays uppercase. It's also **not reversible** — there's no way to recover the original English from a transformed message.
+- **Three animals** — Cat (violet, sassy), Dog (amber, enthusiastic), Owl (teal, philosophical). Each has a unique conlang transformation.
+- **Animal Tongue mode** — Toggle per conversation. See meows, woofs, and hoots — or switch to English to read the original AI response.
+- **Deterministic conlangs** — Every word is transformed using a stretch-based, length-preserving, case-preserving algorithm. Same input always produces the same output. Not reversible.
+- **Streaming responses** — Token-by-token SSE delivery as the AI generates and transforms.
+- **Dark and light themes** — Three animal-specific color palettes in both modes, plus a system toggle.
+- **Authentication** — Email/password sign-up and sign-in with Google OAuth. Session cookies managed by Better Auth.
+- **Conversation history** — Auto-generated titles from first message. Grouped by recency. Rename and delete from the sidebar.
+- **Offline-ready** — Conversations cached in localStorage for continuity across sessions.
 
 ## Architecture
+
+The application consists of three services behind an nginx reverse proxy, sharing a single PostgreSQL database.
 
 ```
                     ┌──────────┐
@@ -54,63 +38,121 @@ The transformation is **length-preserving** and **case-preserving**, so short wo
                     └────┬─────┘
                     /    │    \
                  /api/auth  /api/*
-                   │           │
-            ┌──────┴──────┐ ┌──┴───────────┐
-            │   auth      │ │   backend    │
-            │  (:3001)    │ │  (:8000)     │
-            │ Express +   │ │ FastAPI +    │
-            │ Better Auth │ │ SQLAlchemy   │
-            └──────┬──────┘ └──┬───────────┘
-                   │           │
-                   └─────┬─────┘
-                         │
-                   ┌─────┴──────┐
-                   │ PostgreSQL │
-                   │   (:5432)  │
-                   └────────────┘
+                    │           │
+             ┌──────┴──────┐ ┌──┴───────────┐
+             │    auth     │ │   backend    │
+             │   (:3001)   │ │  (:8000)     │
+             │ Express +   │ │ FastAPI +    │
+             │ Better Auth │ │ SQLAlchemy   │
+             └──────┬──────┘ └──┬───────────┘
+                    │           │
+                    └─────┬─────┘
+                          │
+                    ┌─────┴──────┐
+                    │ PostgreSQL │
+                    │  (:5432)   │
+                    └────────────┘
 ```
 
-- **Frontend** (React 19 + Vite) serves static files via nginx — no CORS issues
-- **Auth** (Node.js + Better Auth) handles sign-up, sign-in, OAuth, sessions, email verification
-- **Backend** (FastAPI) validates sessions via auth service, orchestrates AI + animal transform
-- Conversations are created lazily on first message
-- All three services share one PostgreSQL database
+| Service | Stack | Role |
+|---------|-------|------|
+| **Frontend** | React 19, Zustand, Vite, TypeScript | Chat UI, theme system, offline storage |
+| **Backend** | FastAPI, SQLAlchemy 2.0 (async), Python | AI orchestration, animal language engine, conversation CRUD |
+| **Auth** | Node.js, Express 5, Better Auth, Prisma | Sign-up, sign-in, OAuth, session management, email verification |
+| **AI** | Mistral Medium (via Nara API router) | Generates English responses that the animal engine transforms |
+| **Database** | PostgreSQL 16 | All three services share one database |
 
-## Tech Stack
+> [!NOTE]
+> The nginx proxy (`:80`) routes `/api/auth/*` to the auth service and `/api/*` to the backend. In development, the Vite dev server (`:5173`) proxies these prefixes directly — no nginx required.
 
-| Service | Stack |
-|---|---|
-| **Frontend** | React 19, Zustand, Vite, TypeScript |
-| **Backend** | FastAPI, SQLAlchemy 2.0 (async), PostgreSQL 16 |
-| **Auth** | Node.js, Express 5, Better Auth, Prisma |
-| **AI** | Mistral Medium (via Nara API router) |
-| **Proxy** | nginx |
-| **Mail** | Mailhog (dev email verification) |
-
-## Getting Started
+## Quick start
 
 ```bash
-# 1. Clone
 git clone <repo-url>
 cd Animalia
-
-# 2. Add your API key
 echo "OPENAI_API_KEY=your-key-here" > .env
-
-# 3. Start everything
 docker compose up -d --build
 ```
 
-Then open **http://localhost**.
+Open **http://localhost**.
 
-| Service | URL |
-|---|---|
-| App | http://localhost |
-| Mailhog UI | http://localhost:8025 |
-| Auth API | http://localhost:3001/api/auth |
-| Backend API | http://localhost:8000 |
+```bash
+# Services and their ports
+# App:        http://localhost:80
+# Mailhog UI: http://localhost:8025
+# Auth API:   http://localhost:3001
+# Backend API: http://localhost:8000
+```
 
-### Development
+> [!TIP]
+> You need an OpenAI-compatible API key for the AI provider. The default endpoint is `https://router.bynara.id/v1` (model `mistral-medium-3-5`). You can override `OPENAI_BASE_URL` and `OPENAI_MODEL` in `.env`.
+
+## Usage
+
+Pick an animal from the top bar and start typing. The AI responds in English, then the animal engine transforms it into the animal's language.
+
+```
+You:          Hello there, how are you?
+Cat (Tongue): Myaow myaow, myaow myaow?
+Toggle English → "Hi, I'm doing well! How can I help?"
+
+Dog (Tongue): Woof woof, arf arf woof?
+Owl (Tongue): Hoo hoo, twoo hoo?
+```
+
+**Language mode** — Each conversation remembers its language mode setting. Toggle between "Animal Tongue" and "Original" to see the English version.
+
+**Conversations** — Conversations are created automatically when you send your first message. The title is generated from your first few words. Use the sidebar to navigate, rename, or delete.
+
+## Project structure
+
+```
+Animalia/
+├── docker-compose.yml          # PostgreSQL, auth, backend, frontend, Mailhog
+├── auth/                       # Node.js + Express + Better Auth
+│   ├── prisma/schema.prisma    # User, Session, Account, Verification
+│   └── src/
+│       ├── auth.ts             # Better Auth config (OAuth, session, rate limits)
+│       └── index.ts            # Express server
+├── backend/                    # FastAPI + SQLAlchemy (async)
+│   ├── app/
+│   │   ├── api/v1/             # chat, animals, conversations routers
+│   │   ├── core/               # Config, database, auth dependencies
+│   │   ├── models/             # SQLAlchemy models
+│   │   ├── schemas/            # Pydantic request/response models
+│   │   └── services/
+│   │       ├── chat.py         # Orchestrates AI + animal transform
+│   │       ├── animal_engine/  # Cipher, plugins (cat, dog, owl)
+│   │       └── ai_generation/  # OpenAI-compatible provider
+│   └── langs/                  # Conlang vocabulary specs
+├── frontend/                   # React 19 + Vite + Zustand
+│   └── src/
+│       ├── api/                # Fetch wrappers
+│       ├── components/         # Chat, Layout, Auth, Animals, About
+│       ├── store/              # Zustand stores (auth, chat, animal)
+│       ├── theme/              # OKLCH color palettes, design tokens
+│       └── storage/            # localStorage persistence
+└── design.md                   # Hallmark design system spec
+```
+
+## API endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/api/v1/chat` | Send a message (regular response) |
+| `POST` | `/api/v1/chat/stream` | Send a message (SSE streaming) |
+| `GET` | `/api/v1/conversations` | List conversations |
+| `POST` | `/api/v1/conversations` | Create a conversation |
+| `GET` | `/api/v1/conversations/{id}` | Get conversation with messages |
+| `PUT` | `/api/v1/conversations/{id}` | Rename a conversation |
+| `DELETE` | `/api/v1/conversations/{id}` | Delete a conversation |
+| `GET` | `/api/v1/animals` | List registered animals |
+
+Auth routes under `/api/auth/*` (sign-up, sign-in, sign-out, session, OAuth, email verification, password reset) are handled by Better Auth directly.
+
+## Development
+
+All services auto-reload on file changes in development mode.
 
 ```bash
 # Rebuild a single service
@@ -120,54 +162,38 @@ docker compose up -d --build auth
 
 # View logs
 docker compose logs -f backend
+docker compose logs -f frontend
+docker compose logs -f auth
 
-# Shell into backend
+# One-off commands
+docker compose exec backend python -c "..."
 docker compose exec backend bash
 ```
 
-Backend auto-reloads on file changes (`--reload`). Frontend requires a Docker rebuild.
+### Backend
 
-## Animal Language Rules
+- FastAPI auto-reloads via `uvicorn --reload` (configured in `docker-compose.yml`).
+- Tables are created automatically on startup via `Base.metadata.create_all`.
+- Seed animals (cat, dog, owl) are inserted on startup if the table is empty.
+- Session validation calls the auth service at `http://auth:3001`.
 
-Each animal uses a **stretch-based algorithm**:
+### Frontend
 
-- **Cat** (`meow` / `myaow`): Root chosen by word hash parity, then stretched or truncated to match the original word length.
-- **Dog** (`woof` / `arf` / `rrrr`): Root chosen by word hash + harsh consonant ratio. Harsh words (k, t, p, b, d, g) tilt toward `rrrr`.
-- **Owl** (`hoo` / `woo` / `twoo`): Root chosen by word hash + double-letter detection. Words with double letters favor `twoo`.
+- Vite dev server proxies `/api/v1` to the backend and `/api/auth` to the auth service.
+- Build requires both `tsc` and `vite build` (run via `npm run build`).
+- Three animal themes implemented in OKLCH color space with dark and light variants.
 
-All transformations are **deterministic**, **length-preserving**, and **case-preserving** — but **not reversible**.
+### Auth
 
-## API Endpoints
+- Better Auth handles email/password and Google OAuth.
+- Email verification emails are sent via Mailhog in development (UI at `http://localhost:8025`).
+- Session cookies are HttpOnly, SameSite=Lax, with 7-day expiry and 24-hour refresh window.
 
-| Method | Path | What it does |
-|---|---|---|
-| `GET` | `/api/v1/animals` | List animals |
-| `POST` | `/api/v1/chat` | Send message |
-| `POST` | `/api/v1/chat/stream` | Send message (SSE) |
-| `GET` | `/api/v1/conversations` | List conversations |
-| `POST` | `/api/v1/conversations` | Create conversation |
-| `GET` | `/api/v1/conversations/{id}` | Get conversation |
-| `PUT` | `/api/v1/conversations/{id}` | Rename conversation |
-| `DELETE` | `/api/v1/conversations/{id}` | Delete conversation |
+### Adding a new animal
 
-Auth routes (`/api/auth/*`) are handled by Better Auth — sign-up, sign-in, sign-out, sessions, email verification, password reset.
-
-## Project Structure
-
-```
-Animalia/
-├── docker-compose.yml
-├── auth/              # Node.js + Express + Better Auth + Prisma
-├── backend/           # FastAPI + SQLAlchemy (async)
-│   └── app/
-│       ├── api/v1/    # Route handlers
-│       ├── models/    # SQLAlchemy models
-│       ├── schemas/   # Pydantic models
-│       └── services/  # ChatService, AI provider, Animal engine
-├── frontend/          # React 19 + Vite + Zustand
-│   └── src/
-│       ├── store/     # Zustand stores
-│       ├── components/# UI components
-│       └── theme/     # Animal color palettes
-└── langs/             # Conlang vocabulary & specs
-```
+1. Create a plugin in `backend/app/services/animal_engine/animals/` — extend `AnimalPlugin`, implement `transform(text: str) -> str`.
+2. Register it in `backend/app/services/animal_engine/registry.py`.
+3. Add conlang spec in `backend/langs/<animal>/`.
+4. Add a frontend theme in `frontend/src/theme/index.ts` (dark + light OKLCH palettes).
+5. Add the animal entry in `frontend/src/content/about.ts`.
+6. Update the animal selector component if needed.
