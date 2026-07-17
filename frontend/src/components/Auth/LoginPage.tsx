@@ -53,23 +53,27 @@ export function LoginPage({ onNavigate }: Props) {
         <div style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '8px',
+          alignItems: 'center',
+          gap: '16px',
         }}>
-          <div style={{
-            fontSize: '24px',
-            fontWeight: 650,
-            color: theme.text,
-            letterSpacing: '-0.03em',
-            lineHeight: 1.2,
-          }}>
-            Sign in
-          </div>
-          <div style={{
-            fontSize: '14px',
-            color: theme.textMuted,
-            lineHeight: 1.5,
-          }}>
-            Welcome back to Animalia
+          <img src="/Logo.png" alt="Animalia" width="64" height="64" style={{ borderRadius: '14px' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', textAlign: 'center' }}>
+            <div style={{
+              fontSize: '24px',
+              fontWeight: 650,
+              color: theme.text,
+              letterSpacing: '-0.03em',
+              lineHeight: 1.2,
+            }}>
+              Sign in
+            </div>
+            <div style={{
+              fontSize: '14px',
+              color: theme.textMuted,
+              lineHeight: 1.5,
+            }}>
+              Welcome back to Animalia
+            </div>
           </div>
         </div>
 

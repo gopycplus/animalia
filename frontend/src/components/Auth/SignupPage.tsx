@@ -57,23 +57,27 @@ export function SignupPage({ onNavigate }: Props) {
         <div style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '8px',
+          alignItems: 'center',
+          gap: '16px',
         }}>
-          <div style={{
-            fontSize: '24px',
-            fontWeight: 650,
-            color: theme.text,
-            letterSpacing: '-0.03em',
-            lineHeight: 1.2,
-          }}>
-            Create your account
-          </div>
-          <div style={{
-            fontSize: '14px',
-            color: theme.textMuted,
-            lineHeight: 1.5,
-          }}>
-            Pick an animal companion and start chatting
+          <img src="/Logo.png" alt="Animalia" width="64" height="64" style={{ borderRadius: '14px' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', textAlign: 'center' }}>
+            <div style={{
+              fontSize: '24px',
+              fontWeight: 650,
+              color: theme.text,
+              letterSpacing: '-0.03em',
+              lineHeight: 1.2,
+            }}>
+              Create your account
+            </div>
+            <div style={{
+              fontSize: '14px',
+              color: theme.textMuted,
+              lineHeight: 1.5,
+            }}>
+              Pick an animal companion and start chatting
+            </div>
           </div>
         </div>
 

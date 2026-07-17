@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./frontend/public/Logo.png" alt="Animalia" width="96" height="96" style="border-radius: 20px;">
+
 # Animalia
 
 > Chat with AI-powered animals that speak their own constructed languages.

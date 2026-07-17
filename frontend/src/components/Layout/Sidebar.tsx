@@ -294,12 +294,7 @@ export function Sidebar({ currentView, onNavigate }: SidebarProps) {
         gap: '10px',
         borderBottom: `1px solid ${theme.border}`,
       }}>
-        <Icon
-          icon={selected?.slug === 'cat' ? 'solar:cat-bold' : selected?.slug === 'dog' ? 'boxicons:dog-filled' : selected?.slug === 'owl' ? 'material-symbols:owl' : 'solar:cat-bold'}
-          width="22"
-          height="22"
-          style={{ color: theme.primary, flexShrink: 0 }}
-        />
+        <img src="/Logo.png" alt="" width="28" height="28" style={{ borderRadius: '7px', flexShrink: 0 }} />
         <span style={{
           fontSize: '18px',
           fontWeight: 700,
