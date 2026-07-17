@@ -29,7 +29,7 @@ services:
       - DATABASE_URL=postgresql+asyncpg://postgres:postgres@db:5432/animalia
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - OPENAI_BASE_URL=https://router.bynara.id/v1
-      - OPENAI_MODEL=mistral-medium-3-5
+      - OPENAI_MODEL=agnes-2.0-flash
       - AUTH_SERVICE_URL=http://auth:3001
     depends_on:
       db:

@@ -10,9 +10,11 @@ class Settings(BaseSettings):
 
     openai_api_key: str = ""
     openai_base_url: str = "https://router.bynara.id/v1"
-    openai_model: str = "mistral-medium-3-5"
+    openai_model: str = "agnes-2.0-flash"
 
     auth_service_url: str = "http://auth:3001"
+
+    cors_origins: str = "*"
 
     default_animal: str = "cat"
 
