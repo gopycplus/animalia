@@ -1,4 +1,4 @@
-const AUTH_BASE = '/api/auth'
+const AUTH_BASE = import.meta.env.VITE_AUTH_URL || '/api/auth'
 
 export interface AuthUser {
   id: string

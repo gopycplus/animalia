@@ -45,6 +45,8 @@ services:
     ports:
       - "5173:5173"                     # Exposes Vite dev server port
     environment:
+      - VITE_API_URL=/api/v1
+      - VITE_AUTH_URL=/api/auth
       - CHOKIDAR_USEPOLLING=true         # Ensures hot-reloads register instantly
     volumes:
       - ./frontend:/app                  # Live-syncs your local files

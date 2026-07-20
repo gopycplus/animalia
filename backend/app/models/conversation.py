@@ -19,4 +19,4 @@ class Conversation(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     animal: Mapped["Animal"] = relationship(back_populates="conversations")
-    messages: Mapped[list["Message"]] = relationship(back_populates="conversation", order_by="Message.created_at")
+    messages: Mapped[list["Message"]] = relationship(back_populates="conversation", order_by="Message.created_at", passive_deletes=True)

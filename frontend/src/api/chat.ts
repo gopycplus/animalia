@@ -1,7 +1,7 @@
 import { api } from './client'
 import type { ChatRequest, ChatResponse } from '../types'
 
-const BASE_URL = '/api/v1'
+const BASE_URL = import.meta.env.VITE_API_URL || '/api/v1'
 
 export async function sendMessage(req: ChatRequest): Promise<ChatResponse> {
   return api.post<ChatResponse>('/chat', req)

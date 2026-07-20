@@ -184,7 +184,8 @@ export function LoginPage({ onNavigate }: Props) {
 
         <button
           onClick={() => {
-            window.location.href = '/api/auth/oauth2/authorize?provider=google'
+            const authUrl = import.meta.env.VITE_AUTH_URL || '/api/auth'
+            window.location.href = `${authUrl}/oauth2/authorize?provider=google`
           }}
           style={{
             width: '100%',
